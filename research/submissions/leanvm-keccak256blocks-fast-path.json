@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanVM fast Keccak path exact: keccak256Blocks equals keccak256, block recursion and Id array form",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, one theorem conjoins four clauses: (1) for every data, keccak256Blocks data = keccak256 data, the pointwise form of the compiled fast path; (2) absorbBlocks at zero blocks is absorbBlockArray of padBlock data; (3) absorbBlocks at blocks+1 absorbs the first rate bytes as one array block and recurses on data.drop rate; (4) keccak256WithArray in Id over keccakF1600 is pure keccak256Blocks. Together they pin the monad free compiled hash, its block recursion, and the array reading hash used over a permutation to the specification keccak256.",
+  "novelty": "Search on 2026-12-15 found 0 hits for keccak256Blocks in merged submissions, merged artifacts, open PR search, and GitHub code search in MuncleUscles/verified-ethereum. Honest boundary: pinned upstream already proves the csimp function equality keccak256_eq_keccak256Blocks and keccak256With_eq_keccak256WithArray in formal/Statement/Fast/Keccak.lean. The new step here is packaging the pointwise equality with the exact absorbBlocks recursion and deriving the Id array form as pure keccak256Blocks in one small checked statement. No merged or open record states this conjunction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Fast/Keccak.lean#L324-L353",
+      "relationship": "Pinned upstream definitions of absorbBlocks and keccak256Blocks and the csimp theorem keccak256_eq_keccak256Blocks. This bundle uses that theorem directly and adds the pointwise, recursion, and Id array clauses."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean#L131-L145",
+      "relationship": "Pinned specification keccak256With, keccak256, rate, padBlock, and digest form that the fast path is pinned to."
+    }
+  ],
+  "research_direction": "Pinned leanVM verifier conformance: compiled fast Keccak path exact form.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Candidate scout 2026-12-15 ranked keccak256Blocks first from merged corpus and open PR filters. Build day recheck repeated merged submission and artifact grep, open PR search, and authenticated code search, all 0 hits. Reading the pinned upstream source then showed the csimp equality already exists upstream, so the claim was narrowed and disclosed instead of presented as a new equality.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "title": "Pinned leanVM fast Keccak definitions and csimp equalities",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Fast/Keccak.lean#L324-L401",
+        "relationship": "Supplies absorbBlocks, keccak256Blocks, keccak256WithArray, and the two csimp equalities used in the proof.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanvm-keccak256blocks-fast-path.json",
+    "reproduce": "With OPEN_MATH_PROBLEM_DIR and OPEN_MATH_VERIFIER_DIR set from the verified-ethereum guide pins, run pnp format on both JSON files, then pnp check research/submissions/leanvm-keccak256blocks-fast-path.json. Hosted preflight and worker Lean verify the signed PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61C4d84a1eCeAF49eaFeF55604Eada58fbF05466",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Scout recheck, proof packaging, submission text, and static check by Muse Spark in Muse. Upstream csimp equalities are credited in prior art and not claimed as new."
+  },
+  "limitations": "This does not reprove Keccak-f[1600], padding correctness, or collision resistance, and it does not claim the upstream csimp equality as new. It pins only the fast block path, its recursion, and the Id array form to the pinned specification hash. Static check validates bundle format; hosted Lean is the proof check."
+}
