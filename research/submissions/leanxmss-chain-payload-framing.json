@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "verified-ethereum",
+  "kind": "lemma",
+  "title": "leanXMSS chain payload exact framing: value and chain index slices, zero upper index bytes, pair injectivity",
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, one theorem conjoins five clauses about Verification.chainPayload, the payload every WOTS+C chain step hashes: (1) its length is exactly 32 bytes; (2) the first 16 bytes are exactly littleEndianBytes 16 value; (3) dropping 16 bytes returns exactly littleEndianBytes 16 of the chain index as a 128 bit word; (4) dropping 17 bytes returns fifteen zero bytes, since a chain index is below 64 and only its lowest byte can be nonzero; (5) the framing is injective in the pair, so equal payloads force equal values and equal chain indices, and distinct chain and value pairs never collide through framing ambiguity.",
+  "novelty": "Search on 2026-12-16 found 0 hits for chainPayload in merged submissions and merged artifacts on research head d851800, 0 open PRs matching chainPayload in MuncleUscles/verified-ethereum, and 0 GitHub code search hits for chainPayload in that repository. Honest boundary: pinned upstream defines chainPayload and uses it in chainWalk and the chainWalk cost bound, and Common.Codec already proves the generic little endian codec laws this bundle uses as tools; no upstream or merged statement pins the chain payload slices, the zero upper index bytes, or pair injectivity. A neighbouring open PR covers hashHalfForChain seed halves, a different function.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L258-L259",
+      "relationship": "Pinned upstream definition of Verification.chainPayload. This bundle proves its exact byte framing."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Codec.lean#L68-L82",
+      "relationship": "Upstream generic little endian length and decode laws. Used as tools, credited, not restated as the claim."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/XmssCost.lean#L63-L67",
+      "relationship": "Upstream chainWalk cost bound using chainPayload. Different statement, no framing law."
+    }
+  ],
+  "research_direction": "Pinned leanVM leanXMSS conformance: chain step payload framing exact form.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Candidate scout 2026-12-16 ranked leanXMSS chainPayload exact framing first for speed among three clean targets. Build day recheck repeated merged submission and artifact grep on research d851800, open PR search, and GitHub code search, all 0 hits for chainPayload, and read the pinned upstream definition and codec laws.",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "title": "leanXMSS statement, chain payload definition",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "relationship": "Defines ChainIndex, Digest use, and Verification.chainPayload at the pinned commit; this bundle proves its exact framing.",
+        "priority_evidence": "Pinned upstream source at b813e6792f81be77b6b6bef8baae539a0426fe48 read around chainPayload."
+      },
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "title": "Byte codecs, little endian laws",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/common/Common/Codec.lean",
+        "relationship": "Proves generic little endian length and decode inverse laws used in the injectivity clause.",
+        "priority_evidence": "Pinned upstream theorems length_littleEndianBytes and ofLittleEndianBytes_littleEndianBytes read directly."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-chain-payload-framing.json",
+    "reproduce": "With OPEN_MATH_PROBLEM_DIR and OPEN_MATH_VERIFIER_DIR set from the verified-ethereum guide pins, run pnp format on both JSON files, then pnp check research/submissions/leanxmss-chain-payload-framing.json. Hosted preflight and worker Lean verify the signed PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61C4d84a1eCeAF49eaFeF55604Eada58fbF05466",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Scout recheck, proof packaging, submission text, and static check by the agent; target selection and sign approval by the account owner."
+  },
+  "limitations": "Framing law only. This bundle does not prove chain walk correctness, hash security, or any cost bound, and it does not restate the generic codec laws it uses. Injectivity is about the payload bytes before hashing, not about the hash output."
+}
